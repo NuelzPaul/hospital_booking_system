@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Hospitals</h1>
+
+{% for hospital in hospitals %}
+
+<div class="card">
+
+    <h2>{{ hospital.name }}</h2>
+
+    <p>{{ hospital.location }}</p>
+
+    <a href="/doctors/{{ hospital.id }}">
+        <button>View Doctors</button>
+    </a>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

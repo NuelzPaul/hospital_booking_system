@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Hospital Booking System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="navbar">
+
+        <h2>Hospital Appointment Booking System</h2>
+        <br><br>
+
+<a href="/" style="color:white;">Home</a>
+
+<a href="/hospitals"
+style="color:white; margin-left:20px;">
+Hospitals
+</a>
+
+<a href="/admin"
+style="color:white; margin-left:20px;">
+Admin
+</a>
+
+    </div>
+
+    <div class="container">
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+
+                {% for message in messages %}
+                    <div class="card">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</body>
+</html>

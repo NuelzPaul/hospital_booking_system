@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>My Appointments</h1>
+
+{% for appointment in appointments %}
+
+<div class="card">
+
+    <h3>
+        Doctor ID:
+        {{ appointment.doctor_id }}
+    </h3>
+
+    <p>
+        Time:
+        {{ appointment.appointment_time }}
+    </p>
+
+    <p>
+        {{ appointment.status }}
+    </p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

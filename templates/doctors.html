@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Doctors</h1>
+
+{% for doctor in doctors %}
+
+<div class="doctor-card">
+
+    {% if doctor.photo %}
+
+<img src="{{ url_for(
+    'static',
+    filename='uploads/doctors/' + doctor.photo
+) }}">
+
+{% else %}
+
+<img src="https://via.placeholder.com/250x220">
+
+{% endif %}
+
+    <h3>{{ doctor.name }}</h3>
+
+    <p>{{ doctor.specialization }}</p>
+
+    {% if doctor.is_emergency %}
+
+        <p class="emergency">
+            Emergency Doctor
+        </p>
+
+        <button>
+            Walk-In Only
+        </button>
+
+    {% else %}
+
+        <a href="/book/{{ doctor.id }}">
+            <button>
+                Book Appointment
+            </button>
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

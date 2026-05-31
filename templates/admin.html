@@ -1,0 +1,211 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>Admin Dashboard</h1>
+
+</div>
+
+<div class="card">
+
+    <h2>Add Hospital</h2>
+
+    <form method="POST" action="/add_hospital">
+
+        <input type="text"
+        name="name"
+        placeholder="Hospital Name"
+        required>
+
+        <input type="text"
+        name="location"
+        placeholder="Location"
+        required>
+
+        <button type="submit">
+            Add Hospital
+        </button>
+
+    </form>
+
+</div>
+
+<div class="card">
+
+    <h2>Add Doctor</h2>
+
+    <form method="POST"
+    action="/add_doctor"
+    enctype="multipart/form-data">
+
+        <input type="text"
+        name="name"
+        placeholder="Doctor Name"
+        required>
+
+        <input type="text"
+        name="specialization"
+        placeholder="Specialization"
+        required>
+
+        <input type="file"
+        name="photo"
+        required>
+
+        <select name="hospital_id">
+
+            {% for hospital in hospitals %}
+
+            <option value="{{ hospital.id }}">
+                {{ hospital.name }}
+            </option>
+
+            {% endfor %}
+
+        </select>
+
+        <label>
+            Emergency Doctor
+        </label>
+
+        <input type="checkbox" name="emergency">
+
+        <button type="submit">
+            Add Doctor
+        </button>
+
+    </form>
+
+    <div class="card">
+
+    <h2>All Doctors</h2>
+
+    {% for doctor in doctors %}
+
+    <div style="
+        border:1px solid #ccc;
+        padding:15px;
+        margin-top:10px;
+        border-radius:10px;
+    ">
+
+        <h3>{{ doctor.name }}</h3>
+
+        <p>{{ doctor.specialization }}</p>
+
+        {% if doctor.photo %}
+
+        <img
+        src="{{ url_for(
+            'static',
+            filename='uploads/doctors/' + doctor.photo
+        ) }}"
+        width="120">
+
+        {% endif %}
+
+        <br><br>
+
+        <a href="/delete_doctor/{{ doctor.id }}">
+
+            <button style="
+                background:red;
+                color:white;
+            ">
+
+                Delete Doctor
+
+            </button>
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}
+
+<div class="card">
+
+    <h2>All Doctors</h2>
+
+    {% for doctor in doctors %}
+
+    <div style="
+        border:1px solid #ccc;
+        padding:10px;
+        margin-top:10px;
+        border-radius:5px;
+    ">
+
+        <h3>{{ doctor.name }}</h3>
+
+        <p>{{ doctor.specialization }}</p>
+
+        <a href="/delete_doctor/{{ doctor.id }}">
+            <button style="background:red;">
+                Delete Doctor
+            </button>
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+<div class="card">
+
+    <h2>All Doctors</h2>
+
+    {% for doctor in doctors %}
+
+    <div style="
+        border:1px solid #ccc;
+        padding:15px;
+        margin-top:10px;
+        border-radius:10px;
+    ">
+
+        <h3>{{ doctor.name }}</h3>
+
+        <p>{{ doctor.specialization }}</p>
+
+        {% if doctor.photo %}
+
+        <img
+        src="{{ url_for(
+            'static',
+            filename='uploads/doctors/' + doctor.photo
+        ) }}"
+        width="120"
+        style="border-radius:10px;">
+
+        {% endif %}
+
+        <br><br>
+
+        <a href="/delete_doctor/{{ doctor.id }}">
+
+            <button style="
+                background:red;
+                color:white;
+            ">
+
+                Delete Doctor
+
+            </button>
+
+        </a>
+
+    </div>
+
+    {% endfor %}
+
+</div>

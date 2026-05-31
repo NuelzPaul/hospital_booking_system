@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="card">
+
+    <h1>
+        Welcome,
+        {{ current_user.name }}
+    </h1>
+
+    <p>
+        Manage your appointments easily.
+    </p>
+
+    <a href="/hospitals">
+        <button>
+            Browse Hospitals
+        </button>
+    </a>
+
+    <a href="/my_appointments">
+        <button>
+            My Appointments
+        </button>
+    </a>
+
+    <a href="/logout">
+        <button>
+            Logout
+        </button>
+    </a>
+
+</div>
+
+{% endblock %}
